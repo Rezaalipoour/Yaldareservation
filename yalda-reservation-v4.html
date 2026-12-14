@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060f26">
+<title>نقشه رزرو شب یلدا</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;800&display=swap">
+<style>
+:root{--mut:#8fa4d4;--red:#f0415a;--ln:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#060f26;color:#fff;font-family:Vazirmatn,Tahoma,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(820px 480px at 50% 22%,rgba(45,95,220,.30),transparent 70%)}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid #7fb0ff;outline-offset:2px}
+.app{position:relative;max-width:1080px;margin:auto;padding:22px 18px 130px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+h1{margin:0;font-size:26px;font-weight:800;line-height:1.4}
+.top p{margin:0;font-size:13px;color:var(--mut)}
+.gear{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid var(--ln);cursor:pointer;transition:background .2s,transform .2s}
+.gear:hover{background:rgba(255,255,255,.14)}
+.gear:active{transform:scale(.94)}
+.stats{padding:18px 20px 16px;margin-bottom:18px;border-radius:24px;border:1px solid var(--ln);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.sg{display:grid;grid-template-columns:repeat(3,1fr)}
+.sc{padding:0 16px}
+.sc+.sc{border-right:1px solid var(--ln)}
+.lb{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mut)}
+.dot{width:8px;height:8px;border-radius:50%;background:#fff}
+.dot.r{background:var(--red)}
+.sc b{display:block;font-size:36px;font-weight:800;line-height:1.25;margin-top:2px}
+.sc small{font-size:12px;font-weight:500;color:var(--mut);margin-right:5px}
+.tk{height:10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:16px}
+.tk i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff8796,#f0415a);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.pl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-top:9px}
+.pl span:first-child{color:#fff;font-weight:600}
+.map{overflow-x:auto;scrollbar-width:none}
+.map svg{display:block;width:100%;min-width:720px;height:auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.45));user-select:none}
+.hint{text-align:center;font-size:12.5px;color:var(--mut);margin:18px 0 0}
+.dock{position:fixed;z-index:5;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(10,26,66,.72);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.14);box-shadow:0 16px 44px rgba(0,0,0,.5)}
+.dock button{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;border:0;border-radius:999px;padding:13px 22px;cursor:pointer;white-space:nowrap;transition:transform .15s,background .2s}
+.dock button:active{transform:scale(.96)}
+.dock svg{width:18px;height:18px;flex:none}
+.pri{background:#fff;color:#0a1d4a}
+.pri:hover{background:#e6edff}
+.pri:disabled{opacity:.7;cursor:wait}
+.ghost{background:transparent;color:#c4d1f0}
+.ghost:hover{background:rgba(255,255,255,.08)}
+.ghost.arm{background:var(--red);color:#fff}
+/* settings */
+.sheet{position:fixed;inset:0;z-index:20;visibility:hidden;transition:visibility .3s}
+.sheet.open{visibility:visible}
+.bd{position:absolute;inset:0;background:rgba(2,8,22,.62);opacity:0;transition:opacity .3s}
+.open .bd{opacity:1}
+.pn{position:absolute;top:0;bottom:0;left:0;width:min(440px,100%);display:flex;flex-direction:column;background:#0b1a42;border-right:1px solid var(--ln);box-shadow:0 0 70px rgba(0,0,0,.55);transform:translateX(-102%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.open .pn{transform:none}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--ln);font-size:18px;font-weight:800}
+.x{width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.08);font-size:22px;line-height:1;cursor:pointer}
+.x:hover{background:rgba(255,255,255,.16)}
+.pc{flex:1;overflow:auto;padding:4px 20px 32px}
+.pc h3{margin:26px 0 12px;font-size:13px;font-weight:600;color:var(--mut)}
+.pc h3 small{font-weight:400;opacity:.8;margin-right:6px}
+.fl{display:block;margin-bottom:10px;font-size:12.5px;color:var(--mut)}
+.pc input{width:100%;margin-top:5px;padding:11px 13px;font:inherit;font-size:14.5px;color:#fff;background:rgba(255,255,255,.07);border:1px solid var(--ln);border-radius:12px;outline:0;transition:border-color .2s,background .2s}
+.pc input:focus{border-color:#7fb0ff;background:rgba(255,255,255,.1)}
+.rw{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.rw input{margin:0;flex:1}
+.stp{display:flex;align-items:center;flex:none;background:rgba(255,255,255,.07);border:1px solid var(--ln);border-radius:12px}
+.stp button{width:40px;height:42px;border:0;background:none;font-size:20px;border-radius:12px;cursor:pointer}
+.stp button:hover{background:rgba(255,255,255,.12)}
+.stp span{min-width:30px;text-align:center;font-weight:800}
+.rs{margin-top:22px;width:100%;padding:12px;border-radius:12px;border:1px solid rgba(240,65,90,.4);background:rgba(240,65,90,.1);color:#ff8a9a;font-size:14px;cursor:pointer}
+.rs:hover{background:rgba(240,65,90,.2)}
+@media(max-width:560px){h1{font-size:22px}.sc{padding:0 10px}.sc b{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div><h1 id="hT"></h1><p id="hS"></p></div>
+    <button class="gear" id="gear" aria-label="تنظیمات"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h8m6 0h2M4 12h2m6 0h8M4 18h10m6 0h0"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="18" r="2.2"/></svg></button>
+  </header>
+  <section class="stats">
+    <div class="sg">
+      <div class="sc"><span class="lb"><i class="dot"></i>میز خالی</span><b id="kF"></b></div>
+      <div class="sc"><span class="lb"><i class="dot r"></i>رزرو شده</span><b id="kR"></b></div>
+      <div class="sc"><span class="lb">ظرفیت خالی</span><b><span id="kS"></span><small>نفر</small></b></div>
+    </div>
+    <div class="tk"><i id="bar"></i></div>
+    <div class="pl"><span id="pT"></span><span id="pN"></span></div>
+  </section>
+  <div class="map" id="stage"></div>
+  <p class="hint">روی هر میز بزنید تا رزرو یا خالی شود</p>
+</div>
+
+<nav class="dock">
+  <button class="ghost" id="clr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg><span id="clrT">پاک‌کردن رزروها</span></button>
+  <button class="pri" id="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 15v3a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-3"/></svg><span id="dlT">دانلود تصویر</span></button>
+</nav>
+
+<div class="sheet" id="sheet">
+  <div class="bd" id="bd"></div>
+  <aside class="pn" role="dialog" aria-label="تنظیمات">
+    <div class="ph">تنظیمات<button class="x" id="cls" aria-label="بستن">×</button></div>
+    <div class="pc" id="pc"></div>
+  </aside>
+</div>
+
+<script>
+const KEY='yalda-map-v2', VW=890, VH=790, OX=28, OY=28, YS=1.08;
+const FONT_URL='https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;800&display=swap';
+const $=id=>document.getElementById(id);
+const pd=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// label, seats, centerX, centerY, w, h, kind — positions follow the hand-drawn plan
+const BASE=[
+ ['صندوق کانتر',0,133,187,200,56,'f'],['ورودی',0,35,339,56,190,'f'],['بار',0,481,343,323,88,'f'],['صحنه',0,790,350,80,140,'f'],
+ ['2',6,312,88,100,44],['4',4,453,89,88,44],['6',4,576,81,88,44],
+ ['13',4,301,168,88,44],['3',4,438,168,88,44],['5',6,580,168,56,92],
+ ['7',4,388,261,88,44],['8',4,525,261,88,44],['9',4,688,253,88,44],
+ ['12',4,361,439,88,44],['11',4,467,439,88,44],['10',4,581,436,88,44],['1',6,702,442,100,44],
+ ['19',6,51,525,60,96],['18',4,182,558,88,44],['15',4,470,572,56,84],['14',4,585,563,56,84],
+ ['VIP',12,744,608,130,124],['21-22',10,539,667,170,44],['16',4,90,661,88,44],['17',4,193,663,88,44]
+];
+const T=BASE.map((b,i)=>({id:'t'+i,l0:b[0],s0:b[1],l:b[0],s:b[1],x:b[2],y:Math.round(b[3]*YS),w:b[4],h:b[5],k:b[6]||'t',door:b[0]==='ورودی',vip:b[0]==='VIP'}));
+const maxS=t=>Math.floor((Math.max(t.w,t.h)-6)/14)*2;
+
+const D0={venue:'کافه رستوران ایوان',title:'شب یلدا',sub:'نقشه رزرو میزها',date:'',addr:'',tel:'',ig:''};
+let S={f:{...D0},res:{},ov:{}};
+try{
+  const o=JSON.parse(localStorage.getItem(KEY));
+  if(o&&typeof o==='object'){
+    S.res=o.res||{};S.ov=o.ov||{};S.f={...D0,...(o.f||{})};
+    if(!o.f){if(o.title)S.f.title=o.title;if(o.sub)S.f.sub=o.sub}
+  }
+}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const apply=()=>T.forEach(t=>{const o=S.ov[t.id]||{};t.l=o.l!==undefined?o.l:t.l0;t.s=o.s!==undefined?o.s:t.s0});
+apply();
+const sub=t=>S.res[t.id]?'رزرو':pd(t.s)+' نفر';
+
+const CSS=`
+.tb{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .15s}
+.tb:hover{transform:scale(1.045)}.tb:active{transform:scale(.97)}
+.tb .t{fill:#fff;transition:fill .25s}
+.tb .c{fill:#b4c4ee;transition:fill .25s}
+.tb .vi{fill:none;stroke:#0a1d4a;stroke-opacity:.16}
+.tb .n{fill:#0a1d4a;font-weight:800;transition:fill .25s}
+.tb .s{fill:#5f74a6;font-weight:500;font-size:11px;transition:fill .25s}
+.tb.res .t{fill:#f0415a}.tb.res .c{fill:#ff8d9b}.tb.res .vi{stroke:#fff;stroke-opacity:.35}
+.tb.res .n{fill:#fff}.tb.res .s{fill:#ffd9de}
+.fx rect{fill:#fff;fill-opacity:.06;stroke:#fff;stroke-opacity:.18;stroke-width:1.5}
+.fx rect.dr{fill:#fff;fill-opacity:.9;stroke:none}
+.fx text{fill:#c4d1f0;font-size:15px;font-weight:600}`;
+const DEFS=`<defs>
+<linearGradient id="fl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#123078"/><stop offset="1" stop-color="#0a1e50"/></linearGradient>
+<filter id="sh" x="-25%" y="-25%" width="150%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#020816" flood-opacity=".5"/></filter>
+</defs><style>${CSS}</style>`;
+
+function chairs(t){
+  const horiz=t.w>=t.h, L=horiz?t.w:t.h, D=(horiz?t.h:t.w)/2, th=6, g=3;
+  const n1=Math.ceil(t.s/2), n2=t.s-n1; let out='';
+  const side=(n,sg)=>{
+    const cl=Math.min(22,(L-10)/n-5), gp=(L-n*cl)/(n+1), o=sg>0?D+g:-D-g-th;
+    for(let i=0;i<n;i++){
+      const p=(-L/2+gp*(i+1)+cl*i).toFixed(1), c=cl.toFixed(1);
+      out+=horiz?`<rect class="c" x="${p}" y="${o}" width="${c}" height="${th}" rx="3"/>`:`<rect class="c" x="${o}" y="${p}" width="${th}" height="${c}" rx="3"/>`;
+    }
+  };
+  if(n1)side(n1,-1); if(n2)side(n2,1);
+  return out;
+}
+function item(t){
+  const W=t.w,H=t.h,x=-W/2,y=-H/2;
+  if(t.k==='f'){
+    const rot=H>W*1.4;
+    return `<g class="fx" transform="translate(${t.x} ${t.y})"><rect x="${x}" y="${y}" width="${W}" height="${H}" rx="${t.door?10:16}"/>`+
+      (t.door?`<rect class="dr" x="${x}" y="${y+10}" width="4" height="${H-20}" rx="2"/>`:'')+
+      `<text text-anchor="middle" dominant-baseline="central" ${rot?'transform="rotate(-90)"':''}>${esc(t.l)}</text></g>`;
+  }
+  const big=W>110;
+  return `<g transform="translate(${t.x} ${t.y})"><g class="tb${S.res[t.id]?' res':''}" data-id="${t.id}">${chairs(t)}`+
+    `<rect class="t" x="${x}" y="${y}" width="${W}" height="${H}" rx="${big?20:12}" filter="url(#sh)"/>`+
+    (t.vip?`<rect class="vi" x="${x+7}" y="${y+7}" width="${W-14}" height="${H-14}" rx="14"/>`:'')+
+    `<text class="n" y="${H>60?-8:-6}" text-anchor="middle" dominant-baseline="central" font-size="${big?30:21}" ${t.vip?'letter-spacing="3"':''}>${esc(pd(t.l))}</text>`+
+    `<text class="s" y="${H>60?(big?22:18):12}" text-anchor="middle" dominant-baseline="central">${sub(t)}</text></g></g>`;
+}
+const room=`<rect width="${VW}" height="${VH}" rx="34" fill="url(#fl)" stroke="#fff" stroke-opacity=".16" stroke-width="2"/><rect x="10" y="10" width="${VW-20}" height="${VH-20}" rx="26" fill="none" stroke="#fff" stroke-opacity=".07"/>`;
+const floor=()=>room+`<g transform="translate(${OX} ${OY})">${T.map(item).join('')}</g>`;
+const mount=()=>{$('stage').innerHTML=`<svg viewBox="0 0 ${VW} ${VH}">${DEFS}${floor()}</svg>`};
+
+function counts(){
+  const A=T.filter(t=>t.k==='t'), rc=A.filter(t=>S.res[t.id]).length;
+  return{tot:A.length,rc,free:A.length-rc,seats:A.filter(t=>!S.res[t.id]).reduce((a,t)=>a+t.s,0)};
+}
+function kpis(){
+  const k=counts(), pct=k.tot?Math.round(k.rc/k.tot*100):0;
+  $('kF').textContent=pd(k.free);$('kR').textContent=pd(k.rc);$('kS').textContent=pd(k.seats);
+  $('bar').style.width=pct+'%';
+  $('pT').textContent=pd(pct)+'٪ رزرو شده';$('pN').textContent=`${pd(k.rc)} از ${pd(k.tot)} میز`;
+}
+function head(){$('hT').textContent=S.f.title;$('hS').textContent=S.f.sub}
+
+/* map interaction */
+$('stage').addEventListener('click',e=>{
+  const g=e.target.closest('.tb'); if(!g)return;
+  const t=T.find(x=>x.id===g.dataset.id), on=g.classList.toggle('res');
+  if(on)S.res[t.id]=1; else delete S.res[t.id];
+  g.querySelector('.s').textContent=sub(t);
+  save();kpis();
+});
+let armT=null;
+function disarm(){clearTimeout(armT);armT=null;$('clr').classList.remove('arm');$('clrT').textContent='پاک‌کردن رزروها'}
+$('clr').onclick=()=>{
+  if(!armT){$('clr').classList.add('arm');$('clrT').textContent='برای تأیید دوباره بزنید';armT=setTimeout(disarm,3000);return}
+  disarm();S.res={};save();mount();kpis();
+};
+
+/* settings */
+const FIELDS=[['venue','نام مجموعه'],['title','عنوان'],['sub','زیرعنوان'],['date','تاریخ و ساعت','مثلاً ۳۰ آذر · ساعت ۲۰'],['addr','آدرس'],['tel','تلفن رزرو'],['ig','اینستاگرام','@']];
+function panel(){
+  const row=t=>`<div class="rw"><input data-l="${t.id}" value="${esc(pd(t.l))}" aria-label="نام">`+
+    (t.k==='t'?`<div class="stp"><button data-d="-1" data-id="${t.id}" aria-label="کم کردن صندلی">−</button><span id="sp-${t.id}">${pd(t.s)}</span><button data-d="1" data-id="${t.id}" aria-label="زیاد کردن صندلی">+</button></div>`:'')+`</div>`;
+  $('pc').innerHTML=`<h3>مشخصات برای تصویر نهایی</h3>`+
+    FIELDS.map(([k,l,ph])=>`<label class="fl">${l}<input data-f="${k}" value="${esc(S.f[k])}" placeholder="${ph||''}"></label>`).join('')+
+    `<h3>میزها<small>نام و تعداد صندلی</small></h3>${T.filter(t=>t.k==='t').map(row).join('')}`+
+    `<h3>فضاها<small>فقط نام</small></h3>${T.filter(t=>t.k==='f').map(row).join('')}`+
+    `<button class="rs" id="rs">بازگردانی نام‌ها و صندلی‌ها به حالت اولیه</button>`;
+}
+$('pc').addEventListener('input',e=>{
+  const i=e.target;
+  if(i.dataset.f){S.f[i.dataset.f]=i.value;save();head()}
+  else if(i.dataset.l){const t=T.find(x=>x.id===i.dataset.l);(S.ov[t.id]=S.ov[t.id]||{}).l=i.value;t.l=i.value;save();mount()}
+});
+$('pc').addEventListener('click',e=>{
+  const b=e.target.closest('[data-d]');
+  if(b){
+    const t=T.find(x=>x.id===b.dataset.id), s=Math.max(1,Math.min(maxS(t),t.s+(+b.dataset.d)));
+    (S.ov[t.id]=S.ov[t.id]||{}).s=s;t.s=s;$('sp-'+t.id).textContent=pd(s);save();mount();kpis();return;
+  }
+  if(e.target.id==='rs'&&confirm('نام‌ها و تعداد صندلی‌ها به حالت اولیه برگردد؟')){S.ov={};apply();save();panel();mount();kpis()}
+});
+const openS=()=>$('sheet').classList.add('open'), closeS=()=>$('sheet').classList.remove('open');
+$('gear').onclick=openS;$('cls').onclick=closeS;$('bd').onclick=closeS;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeS()});
+
+/* export: elegant guest image */
+let FONTCSS=null;
+async function fontCSS(){
+  if(FONTCSS!==null)return FONTCSS;
+  const run=async()=>{
+    let css=await (await fetch(FONT_URL)).text();
+    const urls=[...new Set([...css.matchAll(/url\((https:[^)]+)\)/g)].map(m=>m[1]))];
+    for(const u of urls){
+      const b=await (await fetch(u)).blob();
+      const d=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)});
+      css=css.split(u).join(d);
+    }
+    return css;
+  };
+  try{FONTCSS=await Promise.race([run(),new Promise((_,no)=>setTimeout(no,5000))])}catch(e){FONTCSS=''}
+  return FONTCSS;
+}
+function exportSVG(font){
+  const k=counts(), f=S.f, EW=1080, FX=(EW-VW)/2, cx=EW/2, pct=k.tot?k.rc/k.tot:0;
+  const tx=(x,y,s,size,fill,w=500,ex='')=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${size}" font-weight="${w}" fill="${fill}" ${ex}>${esc(s)}</text>`;
+  const ln=(x1,x2,y,o=.12)=>`<line x1="${x1}" x2="${x2}" y1="${y}" y2="${y}" stroke="#fff" stroke-opacity="${o}"/>`;
+  let b=`<rect width="${EW}" height="720" fill="url(#gl)"/>`;
+  b+=tx(cx,66,f.venue,24,'#c4d1f0',600,'letter-spacing="1"');
+  b+=ln(cx-130,cx-16,100,.3)+ln(cx+16,cx+130,100,.3)+`<rect x="${cx-4.5}" y="95.5" width="9" height="9" fill="#fff" fill-opacity=".85" transform="rotate(45 ${cx} 100)"/>`;
+  b+=tx(cx,176,f.title,84,'#fff',800)+tx(cx,228,f.sub,24,'#8fa4d4');
+  let cur=256;
+  if(f.date){const w=Math.max(260,f.date.length*13+70);b+=`<rect x="${cx-w/2}" y="256" width="${w}" height="44" rx="22" fill="none" stroke="#fff" stroke-opacity=".28"/>`+tx(cx,279,f.date,20,'#fff',600);cur=300}
+  const top=cur+36;
+  [[k.free,'میز خالی','#fff'],[k.rc,'رزرو شده','#ff8a9a'],[k.seats,'نفر ظرفیت خالی','#c4d1f0']].forEach((c,i)=>{
+    const x=cx+(1-i)*300;
+    b+=tx(x,top+24,pd(c[0]),56,c[2],800)+tx(x,top+76,c[1],18,'#8fa4d4');
+  });
+  b+=`<line x1="${cx-150}" x2="${cx-150}" y1="${top-8}" y2="${top+90}" stroke="#fff" stroke-opacity=".12"/><line x1="${cx+150}" x2="${cx+150}" y1="${top-8}" y2="${top+90}" stroke="#fff" stroke-opacity=".12"/>`;
+  const by=top+118;
+  b+=`<rect x="140" y="${by}" width="800" height="10" rx="5" fill="#fff" fill-opacity=".1"/>`+(pct>0?`<rect x="${140+800*(1-pct)}" y="${by}" width="${800*pct}" height="10" rx="5" fill="url(#rg)"/>`:'')+
+     tx(cx,by+38,`${pd(Math.round(pct*100))}٪ رزرو شده  ·  ${pd(k.rc)} از ${pd(k.tot)} میز`,16,'#8fa4d4');
+  const mt=by+78;
+  b+=`<g transform="translate(${FX} ${mt})">${floor()}</g>`;
+  const ly=mt+VH+38;
+  b+=`<circle cx="${cx+95}" cy="${ly}" r="7" fill="#fff"/>`+tx(cx+45,ly,'میز خالی',17,'#c4d1f0')+`<circle cx="${cx-35}" cy="${ly}" r="7" fill="#f0415a"/>`+tx(cx-88,ly,'رزرو شده',17,'#c4d1f0');
+  const fy=ly+46;
+  b+=ln(140,940,fy);
+  b+=tx(cx,fy+42,f.venue,26,'#fff',800);
+  const info=[f.addr,[f.tel&&'تلفن رزرو: '+pd(f.tel),f.ig&&'اینستاگرام: '+f.ig].filter(Boolean).join('     ·     ')].filter(Boolean);
+  if(!info.length)info.push('منتظر حضور گرم شما هستیم');
+  info.forEach((s,i)=>b+=tx(cx,fy+84+i*32,s,18,'#8fa4d4'));
+  const ty=fy+84+info.length*32+16;
+  b+=tx(cx,ty,'وضعیت در '+new Date().toLocaleString('fa-IR'),14,'#667cb0');
+  const EH=ty+40;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${EW}" height="${EH}" viewBox="0 0 ${EW} ${EH}" font-family="Vazirmatn,Tahoma,Arial,sans-serif">${DEFS}`+
+    `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e2a68"/><stop offset=".45" stop-color="#091a47"/><stop offset="1" stop-color="#060f26"/></linearGradient>`+
+    `<radialGradient id="gl" cx=".5" cy="0" r=".75"><stop offset="0" stop-color="#2d5fdc" stop-opacity=".38"/><stop offset="1" stop-color="#2d5fdc" stop-opacity="0"/></radialGradient>`+
+    `<linearGradient id="rg" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ff8796"/><stop offset="1" stop-color="#f0415a"/></linearGradient></defs>`+
+    (font?`<style>${font}</style>`:'')+`<rect width="${EW}" height="${EH}" fill="url(#bg)"/>${b}</svg>`;
+}
+async function makePNG(){
+  const svg=exportSVG(await fontCSS());
+  const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+  const img=new Image();
+  await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});
+  const c=document.createElement('canvas');c.width=img.width*2;c.height=img.height*2;
+  const x=c.getContext('2d'), draw=()=>{x.clearRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height)};
+  draw();await new Promise(r=>setTimeout(r,150));draw();
+  URL.revokeObjectURL(url);
+  return new Promise(r=>c.toBlob(r,'image/png'));
+}
+$('dl').onclick=async()=>{
+  const btn=$('dl'), lab=$('dlT');
+  btn.disabled=true;lab.textContent='در حال ساخت تصویر…';
+  try{
+    const blob=await makePNG(), a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='eyvan-yalda-'+new Date().toTimeString().slice(0,5).replace(':','')+'.png';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  }catch(e){alert('ساخت تصویر انجام نشد. دوباره تلاش کنید.')}
+  btn.disabled=false;lab.textContent='دانلود تصویر';
+};
+
+head();panel();mount();kpis();
+</script>
+</body>
+</html>
